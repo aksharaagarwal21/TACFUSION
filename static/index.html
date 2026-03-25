@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TACFUSION | Military Image Fusion System</title>
+    <meta name="description" content="Advanced Image Fusion for Improved Situational Awareness in Military Operations">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <!-- Boot Screen -->
+    <div id="boot-screen">
+        <div class="boot-content">
+            <div class="boot-logo">
+                <div class="hexagon-spinner">
+                    <div class="hex-ring"></div>
+                    <div class="hex-ring"></div>
+                    <div class="hex-ring"></div>
+                </div>
+            </div>
+            <h1 class="boot-title">TACFUSION</h1>
+            <p class="boot-subtitle">TACTICAL IMAGE FUSION SYSTEM v4.2.1</p>
+            <div class="boot-progress">
+                <div class="boot-progress-bar" id="boot-bar"></div>
+            </div>
+            <div class="boot-log" id="boot-log"></div>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="app" class="hidden">
+        <!-- Header -->
+        <header id="main-header">
+            <div class="header-left">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <i class="fas fa-crosshairs"></i>
+                    </div>
+                    <div class="logo-text">
+                        <h1>TACFUSION</h1>
+                        <span class="system-version">TACTICAL IMAGE FUSION v4.2.1</span>
+                    </div>
+                </div>
+            </div>
+            <div class="header-center">
+                <nav id="main-nav">
+                    <button class="nav-btn active" data-page="dashboard" id="nav-dashboard">
+                        <i class="fas fa-th-large"></i> <span>DASHBOARD</span>
+                    </button>
+                    <button class="nav-btn" data-page="fusion" id="nav-fusion">
+                        <i class="fas fa-layer-group"></i> <span>FUSION LAB</span>
+                    </button>
+                    <button class="nav-btn" data-page="threats" id="nav-threats">
+                        <i class="fas fa-exclamation-triangle"></i> <span>THREATS</span>
+                    </button>
+                    <button class="nav-btn" data-page="sensors" id="nav-sensors">
+                        <i class="fas fa-satellite-dish"></i> <span>SENSORS</span>
+                    </button>
+                    <button class="nav-btn" data-page="missions" id="nav-missions">
+                        <i class="fas fa-bullseye"></i> <span>MISSIONS</span>
+                    </button>
+                </nav>
+            </div>
+            <div class="header-right">
+                <div class="header-status">
+                    <div class="status-indicator online">
+                        <span class="pulse-dot"></span>
+                        <span>SYSTEM ONLINE</span>
+                    </div>
+                    <div class="datetime" id="header-datetime"></div>
+                </div>
+                <div class="header-alerts">
+                    <button class="alert-btn" id="alert-btn">
+                        <i class="fas fa-bell"></i>
+                        <span class="alert-badge" id="alert-badge">3</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Scanline Effect -->
+        <div class="scanline"></div>
+
+        <!-- Pages Container -->
+        <main id="pages-container">
+
+            <!-- ═══════════ DASHBOARD PAGE ═══════════ -->
+            <section id="page-dashboard" class="page active">
+                <div class="page-header">
+                    <h2><i class="fas fa-th-large"></i> COMMAND DASHBOARD</h2>
+                    <div class="page-actions">
+                        <button class="btn-action" id="btn-refresh-dash"><i class="fas fa-sync-alt"></i> REFRESH</button>
+                    </div>
+                </div>
+
+                <!-- KPI Cards -->
+                <div class="kpi-grid">
+                    <div class="kpi-card" id="kpi-fusions">
+                        <div class="kpi-icon"><i class="fas fa-layer-group"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-fusions-val">0</span>
+                            <span class="kpi-label">TOTAL FUSIONS</span>
+                        </div>
+                        <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 12%</div>
+                    </div>
+                    <div class="kpi-card threat" id="kpi-threats">
+                        <div class="kpi-icon"><i class="fas fa-exclamation-triangle"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-threats-val">0</span>
+                            <span class="kpi-label">THREATS DETECTED</span>
+                        </div>
+                        <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> 8%</div>
+                    </div>
+                    <div class="kpi-card critical" id="kpi-critical">
+                        <div class="kpi-icon"><i class="fas fa-radiation"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-critical-val">0</span>
+                            <span class="kpi-label">CRITICAL ALERTS</span>
+                        </div>
+                        <div class="kpi-trend"><i class="fas fa-minus"></i> 0%</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-sensors">
+                        <div class="kpi-icon"><i class="fas fa-satellite-dish"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-sensors-val">0/0</span>
+                            <span class="kpi-label">ACTIVE SENSORS</span>
+                        </div>
+                        <div class="kpi-trend up"><i class="fas fa-check"></i> OK</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-uptime">
+                        <div class="kpi-icon"><i class="fas fa-clock"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-uptime-val">0h</span>
+                            <span class="kpi-label">SYSTEM UPTIME</span>
+                        </div>
+                        <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> Stable</div>
+                    </div>
+                    <div class="kpi-card" id="kpi-data">
+                        <div class="kpi-icon"><i class="fas fa-database"></i></div>
+                        <div class="kpi-data">
+                            <span class="kpi-value" id="kpi-data-val">0 GB</span>
+                            <span class="kpi-label">DATA PROCESSED</span>
+                        </div>
+                        <div class="kpi-trend up"><i class="fas fa-arrow-up"></i> Active</div>
+                    </div>
+                </div>
+
+                <!-- Charts Row -->
+                <div class="dashboard-grid">
+                    <div class="glass-panel chart-panel">
+                        <h3><i class="fas fa-chart-line"></i> FUSION ACTIVITY TIMELINE</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-timeline"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-panel chart-panel">
+                        <h3><i class="fas fa-chart-pie"></i> FUSION METHOD DISTRIBUTION</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-methods"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sensor Status + Recent Activity -->
+                <div class="dashboard-grid">
+                    <div class="glass-panel">
+                        <h3><i class="fas fa-satellite-dish"></i> SENSOR ARRAY STATUS</h3>
+                        <div id="sensor-status-grid" class="sensor-grid"></div>
+                    </div>
+                    <div class="glass-panel">
+                        <h3><i class="fas fa-history"></i> RECENT THREAT DETECTIONS</h3>
+                        <div id="recent-threats" class="threat-feed"></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ FUSION LAB PAGE ═══════════ -->
+            <section id="page-fusion" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-layer-group"></i> IMAGE FUSION LABORATORY</h2>
+                    <div class="page-actions">
+                        <button class="btn-action btn-primary" id="btn-gen-demo"><i class="fas fa-magic"></i> GENERATE DEMO</button>
+                    </div>
+                </div>
+
+                <div class="fusion-layout">
+                    <!-- Upload / Source Panel -->
+                    <div class="glass-panel fusion-source-panel">
+                        <h3><i class="fas fa-upload"></i> SOURCE IMAGE</h3>
+                        <div class="upload-zone" id="upload-zone">
+                            <div class="upload-icon">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                            </div>
+                            <p>Drop image here or click to upload</p>
+                            <p class="upload-hint">Supports PNG, JPG, TIFF • Max 20MB</p>
+                            <input type="file" id="file-input" accept="image/*" hidden>
+                        </div>
+                        <div id="source-preview" class="source-preview hidden">
+                            <img id="source-img" alt="Source image">
+                            <div class="source-info">
+                                <span id="source-info-text"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sensor Views Panel -->
+                    <div class="glass-panel sensor-views-panel" id="sensor-views-panel">
+                        <h3><i class="fas fa-eye"></i> SENSOR MODALITIES</h3>
+                        <div class="sensor-views-grid" id="sensor-views-grid">
+                            <div class="sensor-placeholder">
+                                <i class="fas fa-satellite-dish"></i>
+                                <p>Upload an image to view sensor modalities</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fusion Controls -->
+                    <div class="glass-panel fusion-controls-panel">
+                        <h3><i class="fas fa-sliders-h"></i> FUSION PARAMETERS</h3>
+                        <div class="control-group">
+                            <label>FUSION ALGORITHM</label>
+                            <select id="fusion-method" class="control-select">
+                                <option value="weighted_average">Weighted Average</option>
+                                <option value="pca">PCA (Principal Component Analysis)</option>
+                                <option value="laplacian">Laplacian Pyramid</option>
+                                <option value="wavelet">Wavelet Transform</option>
+                                <option value="maximum">Maximum Selection</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>SENSOR INPUTS</label>
+                            <div class="sensor-checkboxes">
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="thermal" checked> 
+                                    <span class="check-custom"></span>
+                                    <span>Thermal (FLIR)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="infrared" checked> 
+                                    <span class="check-custom"></span>
+                                    <span>Infrared (IR)</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="sar"> 
+                                    <span class="check-custom"></span>
+                                    <span>SAR Radar</span>
+                                </label>
+                                <label class="checkbox-label">
+                                    <input type="checkbox" value="multispectral"> 
+                                    <span class="check-custom"></span>
+                                    <span>Multispectral</span>
+                                </label>
+                            </div>
+                        </div>
+                        <div class="control-group">
+                            <label>POST-PROCESSING</label>
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="enhance-toggle" checked>
+                                <span class="check-custom"></span>
+                                <span>Enhancement (Contrast + Sharpness)</span>
+                            </label>
+                        </div>
+                        <button class="btn-fuse" id="btn-fuse" disabled>
+                            <i class="fas fa-bolt"></i> EXECUTE FUSION
+                        </button>
+                    </div>
+
+                    <!-- Fusion Result -->
+                    <div class="glass-panel fusion-result-panel" id="fusion-result-panel">
+                        <h3><i class="fas fa-image"></i> FUSED OUTPUT</h3>
+                        <div id="fusion-result" class="fusion-result">
+                            <div class="result-placeholder">
+                                <i class="fas fa-layer-group"></i>
+                                <p>Execute fusion to see results</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Metrics Panel -->
+                    <div class="glass-panel metrics-panel" id="metrics-panel">
+                        <h3><i class="fas fa-chart-bar"></i> QUALITY METRICS</h3>
+                        <div id="metrics-content" class="metrics-content">
+                            <div class="metrics-placeholder">
+                                <p>Metrics will appear after fusion</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Threat Detection Panel -->
+                    <div class="glass-panel threat-panel" id="threat-panel">
+                        <h3><i class="fas fa-crosshairs"></i> THREAT ANALYSIS</h3>
+                        <div id="threat-content" class="threat-content">
+                            <div class="threat-placeholder">
+                                <p>Threat data will appear after fusion</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terrain Analysis Panel -->
+                    <div class="glass-panel terrain-panel" id="terrain-panel">
+                        <h3><i class="fas fa-mountain"></i> TERRAIN ANALYSIS</h3>
+                        <div id="terrain-content" class="terrain-content">
+                            <div class="terrain-placeholder">
+                                <p>Terrain data will appear after fusion</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ THREATS PAGE ═══════════ -->
+            <section id="page-threats" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-exclamation-triangle"></i> THREAT INTELLIGENCE CENTER</h2>
+                    <div class="page-actions">
+                        <button class="btn-action" id="btn-refresh-threats"><i class="fas fa-sync-alt"></i> REFRESH</button>
+                    </div>
+                </div>
+                <div class="threat-overview-grid">
+                    <div class="glass-panel threat-level-card critical-card">
+                        <div class="tlc-icon"><i class="fas fa-radiation"></i></div>
+                        <div class="tlc-data">
+                            <span class="tlc-value" id="threat-critical-count">0</span>
+                            <span class="tlc-label">CRITICAL</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel threat-level-card high-card">
+                        <div class="tlc-icon"><i class="fas fa-exclamation-circle"></i></div>
+                        <div class="tlc-data">
+                            <span class="tlc-value" id="threat-high-count">0</span>
+                            <span class="tlc-label">HIGH</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel threat-level-card medium-card">
+                        <div class="tlc-icon"><i class="fas fa-exclamation"></i></div>
+                        <div class="tlc-data">
+                            <span class="tlc-value" id="threat-medium-count">0</span>
+                            <span class="tlc-label">MEDIUM</span>
+                        </div>
+                    </div>
+                    <div class="glass-panel threat-level-card low-card">
+                        <div class="tlc-icon"><i class="fas fa-info-circle"></i></div>
+                        <div class="tlc-data">
+                            <span class="tlc-value" id="threat-low-count">0</span>
+                            <span class="tlc-label">LOW</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="glass-panel">
+                    <h3><i class="fas fa-list"></i> THREAT LOG</h3>
+                    <div id="threat-table-container" class="table-container">
+                        <table class="data-table" id="threat-table">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>TYPE</th>
+                                    <th>LEVEL</th>
+                                    <th>CONFIDENCE</th>
+                                    <th>POSITION</th>
+                                    <th>TIMESTAMP</th>
+                                </tr>
+                            </thead>
+                            <tbody id="threat-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="dashboard-grid">
+                    <div class="glass-panel chart-panel">
+                        <h3><i class="fas fa-chart-doughnut"></i> THREAT DISTRIBUTION</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-threat-dist"></canvas>
+                        </div>
+                    </div>
+                    <div class="glass-panel chart-panel">
+                        <h3><i class="fas fa-chart-bar"></i> THREAT LEVEL HISTOGRAM</h3>
+                        <div class="chart-container">
+                            <canvas id="chart-threat-level"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ SENSORS PAGE ═══════════ -->
+            <section id="page-sensors" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-satellite-dish"></i> SENSOR MANAGEMENT</h2>
+                </div>
+                <div id="sensor-detail-grid" class="sensor-detail-grid"></div>
+                <div class="glass-panel chart-panel" style="margin-top: 1.5rem;">
+                    <h3><i class="fas fa-chart-line"></i> SENSOR PERFORMANCE OVER TIME</h3>
+                    <div class="chart-container">
+                        <canvas id="chart-sensor-perf"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ═══════════ MISSIONS PAGE ═══════════ -->
+            <section id="page-missions" class="page">
+                <div class="page-header">
+                    <h2><i class="fas fa-bullseye"></i> MISSION CONTROL</h2>
+                    <div class="page-actions">
+                        <button class="btn-action btn-primary" id="btn-new-mission"><i class="fas fa-plus"></i> NEW MISSION</button>
+                    </div>
+                </div>
+                <div id="missions-grid" class="missions-grid">
+                    <!-- Pre-populated missions -->
+                </div>
+                <!-- New Mission Modal -->
+                <div class="modal-overlay hidden" id="mission-modal">
+                    <div class="modal glass-panel">
+                        <h3><i class="fas fa-bullseye"></i> CREATE NEW MISSION</h3>
+                        <div class="control-group">
+                            <label>MISSION NAME</label>
+                            <input type="text" id="mission-name" class="control-input" placeholder="Operation Codename">
+                        </div>
+                        <div class="control-group">
+                            <label>PRIORITY</label>
+                            <select id="mission-priority" class="control-select">
+                                <option value="critical">CRITICAL</option>
+                                <option value="high">HIGH</option>
+                                <option value="medium" selected>MEDIUM</option>
+                                <option value="low">LOW</option>
+                            </select>
+                        </div>
+                        <div class="control-group">
+                            <label>AREA OF OPERATIONS</label>
+                            <input type="text" id="mission-area" class="control-input" placeholder="Sector designation">
+                        </div>
+                        <div class="modal-actions">
+                            <button class="btn-action" id="btn-cancel-mission">CANCEL</button>
+                            <button class="btn-action btn-primary" id="btn-create-mission">DEPLOY MISSION</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer id="main-footer">
+            <div class="footer-left">
+                <span>TACFUSION v4.2.1 | CLASSIFIED - AUTHORIZED PERSONNEL ONLY</span>
+            </div>
+            <div class="footer-center">
+                <span id="footer-coords">LAT 34.0522°N | LON 118.2437°W | ALT 71m</span>
+            </div>
+            <div class="footer-right">
+                <span id="footer-status">OPERATIONAL STATUS: NOMINAL</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
